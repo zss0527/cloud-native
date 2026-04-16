@@ -26,8 +26,8 @@ services:
     image: mysql:8.0
     container_name: mysql8
     environment:
-      MYSQL_ROOT_PASSWORD: 123456
-      MYSQL_DATABASE: mydatabase
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: interview-test
       MYSQL_USER: larry
       MYSQL_PASSWORD: 123456
     ports:
@@ -36,18 +36,18 @@ services:
       - mysql_data:/var/lib/mysql
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
     command: --bind-address=0.0.0.0
-  kowl:
-    image: rsmnarts/kowl
-    container_name: kowl
-    ports:
-      - 8080:8080
-    environment:
-      - KAFKA_BROKERS= 192.168.1.110:9094,192.168.1.112:9094,192.168.1.113:9094
-      - KAFKA_SASL_ENABLED=true
-      - KAFKA_SASL_USERNAME=user1
-      - KAFKA_SASL_PASSWORD=mXwFSO6biv
-      - KAFKA_SASL_MECHANISM=SCRAM-SHA-256
-    restart: unless-stopped
+  # kowl:
+  #   image: rsmnarts/kowl
+  #   container_name: kowl
+  #   ports:
+  #     - 8080:8080
+  #   environment:
+  #     - KAFKA_BROKERS= 192.168.1.110:9094,192.168.1.112:9094,192.168.1.113:9094
+  #     - KAFKA_SASL_ENABLED=true
+  #     - KAFKA_SASL_USERNAME=user1
+  #     - KAFKA_SASL_PASSWORD=mXwFSO6biv
+  #     - KAFKA_SASL_MECHANISM=SCRAM-SHA-256
+  #   restart: unless-stopped
 
 volumes:
   oracle_data_learn:
